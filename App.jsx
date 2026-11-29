@@ -969,8 +969,8 @@ const rankPriority = {
 const isPlatinumOrHigher =
   (rankPriority[profile?.rank] || 0) >= rankPriority.Platinum;
 
-const hideBuyButton = hasVerifiedPurchase;
-  const membershipActive = profile?.payment_completed === true;
+const membershipActive = profile?.payment_completed === true;
+const hideBuyButton = membershipActive;
 
 const canRefer =
   profile?.role === 'admin' || membershipActive;
