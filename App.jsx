@@ -75,18 +75,53 @@ const mySupportTickets = supportTickets.filter(
   });
 
 
-  useEffect(()=>{
-    if(!configured) return;
-    supabase.auth.getSession().then(({data})=>setSession(data.session));
-    const {data:{subscription}} = supabase.auth.onAuthStateChange((event, s) => {
-  setSession(s);
+  useEffect(() => {
+  if (!configured) return;
 
-  if (event === 'PASSWORD_RECOVERY') {
-    setRecoveryReady(true);
+  async function checkFreeMembership(currentSession) {
+    if (!currentSession) return;
+
+    const { data, error } = await supabase.rpc(
+      'claim_free_membership'
+    );
+
+    if (error) {
+      console.error('Free membership check:', error.message);
+      return;
+    }
+
+    if (data?.success) {
+      setSession({ ...currentSession });
+    }
   }
-}); 
-    return ()=>subscription.unsubscribe();
-  },[]);
+
+  supabase.auth.getSession().then(async ({ data }) => {
+    const currentSession = data.session;
+    setSession(currentSession);
+
+    if (currentSession) {
+      await checkFreeMembership(currentSession);
+    }
+  });
+
+  const {
+    data: { subscription }
+  } = supabase.auth.onAuthStateChange((event, s) => {
+    setSession(s);
+
+    if (event === 'PASSWORD_RECOVERY') {
+      setRecoveryReady(true);
+    }
+
+    if (event === 'SIGNED_IN' && s) {
+      setTimeout(() => {
+        checkFreeMembership(s);
+      }, 0);
+    }
+  });
+
+  return () => subscription.unsubscribe();
+}, []);
   useEffect(()=>{ if(session) load(); else {setProfile(null);setOrders([]);setCommissions([])} },[session])
 
 async function load() {
