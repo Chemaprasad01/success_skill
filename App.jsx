@@ -670,6 +670,106 @@ if (!referral.trim()) {
       setBusy(false); setMessage('Complete your payment in Razorpay Checkout.'); checkout.open();
     }catch(e){setBusy(false);setMessage(e.message||'Could not start checkout.');}
   }
+  
+  async function loadCashfree() {
+    if (window.Cashfree) return true;
+
+    return await new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
+      script.onload = () => resolve(!!window.Cashfree);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  }
+
+  async function placeCashfreeOrder() {
+    if (orders.some(
+      o => String(o.status || '').toLowerCase() === 'verified'
+    )) {
+      setMessage('You have already purchased the eBook. Another purchase is not allowed.');
+      return;
+    }
+
+    const phone = String(cashfreePhone || '').replace(/\D/g, '');
+
+    if (!/^\d{10}$/.test(phone)) {
+      setMessage('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    setBusy(true);
+    setMessage('Preparing secure Cashfree checkout…');
+
+    try {
+      const loaded = await loadCashfree();
+
+      if (!loaded) {
+        throw new Error('Could not load Cashfree Checkout. Check your internet connection.');
+      }
+
+      const { data: orderData, error } =
+        await supabase.functions.invoke('cashfree-create-order', {
+          body: { phone }
+        });
+
+      if (error) throw error;
+
+      if (
+        !orderData?.payment_session_id ||
+        !orderData?.order_id
+      ) {
+        throw new Error(
+          orderData?.error || 'Could not create Cashfree payment order.'
+        );
+      }
+
+      const cashfree = window.Cashfree({
+        mode: 'sandbox'
+      });
+
+      setBusy(false);
+      setMessage('Complete your payment in Cashfree Checkout.');
+
+      const result = await cashfree.checkout({
+        paymentSessionId: orderData.payment_session_id,
+        redirectTarget: '_modal'
+      });
+
+      setBusy(true);
+      setMessage('Checking payment status securely…');
+
+      const { data, error: verifyError } =
+        await supabase.functions.invoke('cashfree-verify-payment', {
+          body: {
+            order_id: orderData.order_id
+          }
+        });
+
+      if (verifyError) throw verifyError;
+
+      if (data?.verified === true) {
+        setMessage('Payment verified! Your eBook membership is activated.');
+        await load();
+      } else {
+        setMessage(
+          data?.message ||
+          result?.error?.message ||
+          'Payment is not yet confirmed. Please wait and check your order.'
+        );
+        await load();
+      }
+    } catch (e) {
+      setMessage(
+        e.message ||
+        'Cashfree payment verification is pending. Please check your order before trying again.'
+      );
+      await load();
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function downloadBook(){
     setBusy(true); setMessage('');
     try{
@@ -1482,13 +1582,23 @@ const canRefer =
       />
     </label>
 
-    <button
-      className="primary"
-      onClick={placeOrder}
-      disabled={busy}
-    >
-      Buy eBook · ₹600
-    </button>
+    
+<button
+  className="primary"
+  onClick={placeOrder}
+  disabled={busy}
+>
+  Buy eBook · ₹600 (Razorpay)
+</button>
+
+<button
+  className="outline dark"
+  onClick={placeCashfreeOrder}
+  disabled={busy}
+>
+  Pay with Cashfree · ₹600 (Sandbox)
+</button>
+
   </>
   ) : (
     <div className="notice">
