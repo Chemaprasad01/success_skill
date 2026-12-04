@@ -1590,7 +1590,7 @@ const canRefer =
   onClick={placeCashfreeOrder}
   disabled={busy}
 >
-  Pay with Cashfree · ₹600 (Live)
+  Get Subscription · ₹600 (Live)
 </button>
 
   </>
