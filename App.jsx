@@ -14,6 +14,7 @@ export default function App(){
   const [referrals,setReferrals] = useState([]);
   const [adminOrders,setAdminOrders] = useState([]);
   const [email,setEmail] = useState('');
+  const [cashfreePhone, setCashfreePhone] = useState('');
   const [password,setPassword] = useState('');
   const [resetMode, setResetMode] = useState(false);
 const [recoveryReady, setRecoveryReady] = useState(false);
@@ -1467,7 +1468,20 @@ const canRefer =
   </p>
 
   <div className="actions">
-  {!hideBuyButton ? (
+   
+{!hideBuyButton ? (
+  <>
+    <label>
+      Mobile number for payment
+      <input
+        type="tel"
+        value={cashfreePhone}
+        onChange={e => setCashfreePhone(e.target.value)}
+        placeholder="Enter 10-digit mobile number"
+        maxLength={10}
+      />
+    </label>
+
     <button
       className="primary"
       onClick={placeOrder}
@@ -1475,6 +1489,7 @@ const canRefer =
     >
       Buy eBook · ₹600
     </button>
+  </>
   ) : (
     <div className="notice">
       {isPlatinumOrHigher
