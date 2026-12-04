@@ -1583,16 +1583,10 @@ const canRefer =
     </label>
 
     
-<button
-  className="primary"
-  onClick={placeOrder}
-  disabled={busy}
->
-  Buy eBook · ₹600 (Razorpay)
-</button>
+
 
 <button
-  className="outline dark"
+  className="primary"
   onClick={placeCashfreeOrder}
   disabled={busy}
 >
