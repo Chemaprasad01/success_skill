@@ -725,8 +725,8 @@ if (!referral.trim()) {
       }
 
       const cashfree = window.Cashfree({
-        mode: 'sandbox'
-      });
+  mode: 'production'
+});
 
       setBusy(false);
       setMessage('Complete your payment in Cashfree Checkout.');
@@ -1590,7 +1590,7 @@ const canRefer =
   onClick={placeCashfreeOrder}
   disabled={busy}
 >
-  Pay with Cashfree · ₹600 (Sandbox)
+  Pay with Cashfree · ₹600 (Live)
 </button>
 
   </>
