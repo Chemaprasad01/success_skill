@@ -1111,8 +1111,122 @@ const hideBuyButton = membershipActive;
 
 const canRefer =
   profile?.role === 'admin' || membershipActive;
+
   
+async function openCoursePdf(courseKey) {
+  setMessage('');
+
+  const pdfWindow = window.open('', '_blank');
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      'download-course-pdf',
+      {
+        body: { course_key: courseKey },
+      }
+    );
+
+    if (error) throw error;
+
+    if (!data?.download_url) {
+      throw new Error(data?.error || 'Course PDF is not available.');
+    }
+
+    if (pdfWindow) {
+      pdfWindow.location.href = data.download_url;
+    } else {
+      window.location.href = data.download_url;
+    }
+  } catch (e) {
+    if (pdfWindow) pdfWindow.close();
+    setMessage(e.message || 'Could not open course PDF.');
+  }
+}
+
   if(!configured) return <main className="shell"><header><div className="brand">SUCCESS <b>SKILL</b></div><span className="tag">SETUP REQUIRED</span></header><section className="hero"><p className="eyebrow">DIGITAL LEARNING PLATFORM</p><h1>Build skills.<br/><em>Grow with purpose.</em></h1><p>Connect your Supabase project to activate customer accounts, orders and the admin dashboard.</p></section><section className="panel"><h2>Connect Supabase</h2><ol><li>Create a Supabase project.</li><li>Copy <b>.env.example</b> to <b>.env</b>.</li><li>Add your Project URL and anon key.</li><li>Run the SQL setup in <b>supabase/schema.sql</b>.</li></ol><p className="muted">Never put your Supabase service-role key in this frontend.</p></section><footer>SUCCESS SKILL · Starter website</footer></main>;
+ 
+if (showSubscriptionPackage) {
+  return (
+    <main className="shell">
+      <header>
+        <div className="brand">
+          SUCCESS <b>SKILL</b>
+        </div>
+
+        <button
+          className="outline dark"
+          onClick={() => setShowSubscriptionPackage(false)}
+        >
+          Back to Dashboard
+        </button>
+      </header>
+
+      <section className="hero">
+        <p className="eyebrow">YOUR MEMBERSHIP</p>
+        <h1>
+          Subscription <em>Package</em>
+        </h1>
+        <p>
+          Your five learning courses. Open a course to access its PDF.
+        </p>
+      </section>
+
+      <section className="panel">
+        <h2>Included Courses</h2>
+
+        <div className="course-grid">
+          <button
+            className="outline dark"
+            onClick={() => openCoursePdf('ai_learning')}
+          >
+            <span>🤖</span>
+            <b>AI Learning Mystery</b>
+            <small>Open Course PDF →</small>
+          </button>
+
+          <button
+            className="outline dark"
+            onClick={() => openCoursePdf('youtube_algorithm')}
+          >
+            <span>▶️</span>
+            <b>YouTube Algorithm</b>
+            <small>Open Course PDF →</small>
+          </button>
+
+          <button
+            className="outline dark"
+            onClick={() => openCoursePdf('facebook_business')}
+          >
+            <span>📘</span>
+            <b>Facebook for Business</b>
+            <small>Open Course PDF →</small>
+          </button>
+
+          <button
+            className="outline dark"
+            onClick={() => openCoursePdf('ai_tools_business')}
+          >
+            <span>🧠</span>
+            <b>AI TOOLS for Business</b>
+            <small>Open Course PDF →</small>
+          </button>
+
+          <button
+            className="outline dark"
+            onClick={() => openCoursePdf('referrals_program')}
+          >
+            <span>🤝</span>
+            <b>Referrals Program</b>
+            <small>Open Course PDF →</small>
+          </button>
+        </div>
+      </section>
+
+      <footer>SUCCESS SKILL · Subscription Package</footer>
+    </main>
+  );
+}
+
   return <main className="shell">
     <header>
   <div className="brand">SUCCESS <b>SKILL</b></div>
