@@ -1181,7 +1181,7 @@ if (showSubscriptionPackage) {
       onClick={() => openCoursePdf('ai_learning')}
     >
       <img
-        src="/course-covers/IMG-20261208-WA5309.jpg"
+        src="/course-covers/course-covers/IMG-20261208-WA5309.jpg"
         alt="AI Learning Mystery"
         className="course-cover"
       />
@@ -1194,7 +1194,7 @@ if (showSubscriptionPackage) {
       onClick={() => openCoursePdf('youtube_algorithm')}
     >
       <img
-        src="/course-covers/IMG-20261208-WA0708.jpg"
+        src="/course-covers/course-covers/IMG-20261208-WA0708.jpg"
         alt="YouTube Algorithm"
         className="course-cover"
       />
@@ -1207,7 +1207,7 @@ if (showSubscriptionPackage) {
       onClick={() => openCoursePdf('facebook_business')}
     >
       <img
-        src="/course-covers/IMG-20261208-WA5107.jpg"
+        src="/course-covers/course-covers/IMG-20261208-WA5107.jpg"
         alt="Facebook for Business"
         className="course-cover"
       />
@@ -1220,7 +1220,7 @@ if (showSubscriptionPackage) {
       onClick={() => openCoursePdf('ai_tools_business')}
     >
       <img
-        src="/course-covers/IMG-20261208-WA5492.jpg"
+        src="/course-covers/course-covers/IMG-20261208-WA5492.jpg"
         alt="AI TOOLS for Business"
         className="course-cover"
       />
@@ -1233,7 +1233,7 @@ if (showSubscriptionPackage) {
       onClick={() => openCoursePdf('referrals_program')}
     >
       <img
-        src="/course-covers/IMG-20261208-WA2473.jpg"
+        src="/course-covers/course-covers/IMG-20261208-WA2473.jpg"
         alt="Referrals Program"
         className="course-cover"
       />
