@@ -1171,56 +1171,78 @@ if (showSubscriptionPackage) {
         </p>
       </section>
 
-      <section className="panel">
-        <h2>Included Courses</h2>
+      
+<section className="panel">
+  <h2>Included Courses</h2>
 
-        <div className="course-grid">
-          <button
-            className="outline dark"
-            onClick={() => openCoursePdf('ai_learning')}
-          >
-            <span>🤖</span>
-            <b>AI Learning Mystery</b>
-            <small>Open Course PDF →</small>
-          </button>
+  <div className="course-grid">
+    <button
+      className="outline dark"
+      onClick={() => openCoursePdf('ai_learning')}
+    >
+      <img
+        src="/course-covers/IMG-20261208-WA5309.jpg"
+        alt="AI Learning Mystery"
+        className="course-cover"
+      />
+      <b>AI Learning Mystery</b>
+      <small>Open Course PDF →</small>
+    </button>
 
-          <button
-            className="outline dark"
-            onClick={() => openCoursePdf('youtube_algorithm')}
-          >
-            <span>▶️</span>
-            <b>YouTube Algorithm</b>
-            <small>Open Course PDF →</small>
-          </button>
+    <button
+      className="outline dark"
+      onClick={() => openCoursePdf('youtube_algorithm')}
+    >
+      <img
+        src="/course-covers/IMG-20261208-WA0708.jpg"
+        alt="YouTube Algorithm"
+        className="course-cover"
+      />
+      <b>YouTube Algorithm</b>
+      <small>Open Course PDF →</small>
+    </button>
 
-          <button
-            className="outline dark"
-            onClick={() => openCoursePdf('facebook_business')}
-          >
-            <span>📘</span>
-            <b>Facebook for Business</b>
-            <small>Open Course PDF →</small>
-          </button>
+    <button
+      className="outline dark"
+      onClick={() => openCoursePdf('facebook_business')}
+    >
+      <img
+        src="/course-covers/IMG-20261208-WA5107.jpg"
+        alt="Facebook for Business"
+        className="course-cover"
+      />
+      <b>Facebook for Business</b>
+      <small>Open Course PDF →</small>
+    </button>
 
-          <button
-            className="outline dark"
-            onClick={() => openCoursePdf('ai_tools_business')}
-          >
-            <span>🧠</span>
-            <b>AI TOOLS for Business</b>
-            <small>Open Course PDF →</small>
-          </button>
+    <button
+      className="outline dark"
+      onClick={() => openCoursePdf('ai_tools_business')}
+    >
+      <img
+        src="/course-covers/IMG-20261208-WA5492.jpg"
+        alt="AI TOOLS for Business"
+        className="course-cover"
+      />
+      <b>AI TOOLS for Business</b>
+      <small>Open Course PDF →</small>
+    </button>
 
-          <button
-            className="outline dark"
-            onClick={() => openCoursePdf('referrals_program')}
-          >
-            <span>🤝</span>
-            <b>Referrals Program</b>
-            <small>Open Course PDF →</small>
-          </button>
-        </div>
-      </section>
+    <button
+      className="outline dark"
+      onClick={() => openCoursePdf('referrals_program')}
+    >
+      <img
+        src="/course-covers/IMG-20261208-WA2473.jpg"
+        alt="Referrals Program"
+        className="course-cover"
+      />
+      <b>Referrals Program</b>
+      <small>Open Course PDF →</small>
+    </button>
+  </div>
+</section>
+
 
       <footer>SUCCESS SKILL · Subscription Package</footer>
     </main>
@@ -1719,7 +1741,7 @@ if (showSubscriptionPackage) {
 
   
 <button
-  className="outline dark"
+  className="primary"
   onClick={() => setShowSubscriptionPackage(true)}
   disabled={busy}
 >
