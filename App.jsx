@@ -6,6 +6,7 @@ const ranks = ['Platinum','Silver','Gold','Diamond','Crown'];
 
 export default function App(){
   const [session,setSession] = useState(null);
+  const [showSubscriptionPackage, setShowSubscriptionPackage] = useState(false);
   const [profile,setProfile] = useState(null);
   const [avatarBusy, setAvatarBusy] = useState(false);
   const [product,setProduct] = useState(null);
@@ -1602,15 +1603,17 @@ const canRefer =
     </div>
   )}
 
-  <button
-    className="outline dark"
-    onClick={downloadBook}
-    disabled={busy}
-  >
-    Download purchased eBook
-  </button>
+  
+<button
+  className="outline dark"
+  onClick={() => setShowSubscriptionPackage(true)}
+  disabled={busy}
+>
+  Subscription Package
+</button>
 </div>
 </section>
+ 
 
 <section className="panel" id="ranks">
   <p className="eyebrow">RANK ACHIEVEMENT</p>
