@@ -957,3 +957,34 @@ header button {
   }
 }
 
+
+.course-cover {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.course-grid button {
+  text-align: left;
+  overflow: hidden;
+}
+
+.course-grid button b {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.course-grid button small {
+  display: block;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .course-cover {
+    height: 150px;
+  }
+}
+
