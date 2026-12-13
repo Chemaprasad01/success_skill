@@ -1172,76 +1172,125 @@ async function openCoursePdf(courseKey) {
       </section>
 
       
+
 <section className="panel">
   <h2>Included Courses</h2>
 
   <div className="course-grid">
-    <button
-      className="outline dark"
-      onClick={() => openCoursePdf('ai_learning')}
-    >
-      <img
-        src="/course-covers/course-covers/IMG-20261208-WA5309.jpg"
-        alt="AI Learning Mystery"
-        className="course-cover"
-      />
+    {/* EXISTING 5 COURSES */}
+
+    <button className="outline dark" onClick={() => openCoursePdf('ai_learning')}>
+      <img src="/course-covers/course-covers/IMG-20261208-WA5309.jpg" alt="AI Learning Mystery" className="course-cover" />
       <b>AI Learning Mystery</b>
       <small>Open Course PDF →</small>
     </button>
 
-    <button
-      className="outline dark"
-      onClick={() => openCoursePdf('youtube_algorithm')}
-    >
-      <img
-        src="/course-covers/course-covers/IMG-20261208-WA0708.jpg"
-        alt="YouTube Algorithm"
-        className="course-cover"
-      />
+    <button className="outline dark" onClick={() => openCoursePdf('youtube_algorithm')}>
+      <img src="/course-covers/course-covers/IMG-20261208-WA0708.jpg" alt="YouTube Algorithm" className="course-cover" />
       <b>YouTube Algorithm</b>
       <small>Open Course PDF →</small>
     </button>
 
-    <button
-      className="outline dark"
-      onClick={() => openCoursePdf('facebook_business')}
-    >
-      <img
-        src="/course-covers/course-covers/IMG-20261208-WA5107.jpg"
-        alt="Facebook for Business"
-        className="course-cover"
-      />
+    <button className="outline dark" onClick={() => openCoursePdf('facebook_business')}>
+      <img src="/course-covers/course-covers/IMG-20261208-WA5107.jpg" alt="Facebook for Business" className="course-cover" />
       <b>Facebook for Business</b>
       <small>Open Course PDF →</small>
     </button>
 
-    <button
-      className="outline dark"
-      onClick={() => openCoursePdf('ai_tools_business')}
-    >
-      <img
-        src="/course-covers/course-covers/IMG-20261208-WA5492.jpg"
-        alt="AI TOOLS for Business"
-        className="course-cover"
-      />
+    <button className="outline dark" onClick={() => openCoursePdf('ai_tools_business')}>
+      <img src="/course-covers/course-covers/IMG-20261208-WA5492.jpg" alt="AI TOOLS for Business" className="course-cover" />
       <b>AI TOOLS for Business</b>
       <small>Open Course PDF →</small>
     </button>
 
-    <button
-      className="outline dark"
-      onClick={() => openCoursePdf('referrals_program')}
-    >
-      <img
-        src="/course-covers/course-covers/IMG-20261208-WA2473.jpg"
-        alt="Referrals Program"
-        className="course-cover"
-      />
+    <button className="outline dark" onClick={() => openCoursePdf('referrals_program')}>
+      <img src="/course-covers/course-covers/IMG-20261208-WA2473.jpg" alt="Referrals Program" className="course-cover" />
       <b>Referrals Program</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    {/* NEW 13 COURSES */}
+
+    <button className="outline dark" onClick={() => openCoursePdf('manifesting_money')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA3796.jpg" alt="Manifesting Money" className="course-cover" />
+      <b>Manifesting Money Hypnosis Collection</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_wrong')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA9182.jpg" alt="ChatGPT Wrong" className="course-cover" />
+      <b>Most People Use ChatGPT Wrong</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('google_adsense')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA2687.jpg" alt="Google AdSense" className="course-cover" />
+      <b>How to Earn Money with Google AdSense</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('whatsapp_mastery')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA6268.jpg" alt="WhatsApp Mastery" className="course-cover" />
+      <b>WhatsApp Mastery</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('instagram_business')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA1094.jpg" alt="Instagram Business" className="course-cover" />
+      <b>Expand Your Business with Instagram</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_everyday')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA3304.jpg" alt="ChatGPT Everyday Life" className="course-cover" />
+      <b>ChatGPT for Everyday Life</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('dropshipping_india')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA5804.jpg" alt="Dropshipping" className="course-cover" />
+      <b>Dropshipping for Aspiring Indians</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_explained')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA5794.jpg" alt="ChatGPT Explained" className="course-cover" />
+      <b>ChatGPT Explained</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_prompts')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA6794.jpg" alt="100 ChatGPT Prompts" className="course-cover" />
+      <b>The Ultimate 100 ChatGPT Prompts</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('make_money_online')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA6523.jpg" alt="Make Money Online" className="course-cover" />
+      <b>Make Money Online in 7 Days</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('start_business')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA5563.jpg" alt="Start a Business" className="course-cover" />
+      <b>I Want to Start a Business but I Don't Know</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('forex_trading')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA1088.jpg" alt="Forex Trading" className="course-cover" />
+      <b>The Entry and Exit Edge in Forex Trading</b>
+      <small>Open Course PDF →</small>
+    </button>
+
+    <button className="outline dark" onClick={() => openCoursePdf('day_trading')}>
+      <img src="/course-covers/course-covers/IMG-20261212-WA9027.jpg" alt="Day Trading Secrets" className="course-cover" />
+      <b>Day Trading Secrets</b>
       <small>Open Course PDF →</small>
     </button>
   </div>
 </section>
+
 
 
       <footer>SUCCESS SKILL · Subscription Package</footer>
