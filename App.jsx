@@ -27,6 +27,7 @@ const [newPassword, setNewPassword] = useState('');
   const [busy,setBusy] = useState(false);
   const [walletTransactions, setWalletTransactions] = useState([]);
   const [rankUpgrades, setRankUpgrades] = useState([]);
+  const [rankAchievements, setRankAchievements] = useState([]);
 const [withdrawals, setWithdrawals] = useState([]);
 const [withdrawalDebits, setWithdrawalDebits] = useState([]);
 const [adminWithdrawals, setAdminWithdrawals] = useState([]);
@@ -201,6 +202,14 @@ const { data: upgradeData, error: upgradeError } = await supabase
 
 if (upgradeError) throw upgradeError;
 setRankUpgrades(upgradeData || []); 
+    const { data: achievementData, error: achievementError } = await supabase
+  .from('member_rank_achievements')
+  .select('achieved_rank, achieved_credit_paise, achieved_at')
+  .eq('member_id', uid);
+
+if (achievementError) throw achievementError;
+
+setRankAchievements(achievementData || []);
     
 const { data: withdrawalData, error: withdrawalError } = await supabase
   .from('withdrawal_requests')
@@ -1102,6 +1111,30 @@ const rankPriority = {
   Diamond: 4,
   Crown: 5
 };
+  
+  const achievedRankPriority = {
+  platinum: 1,
+  silver: 2,
+  gold: 3,
+  diamond: 4,
+  crown: 5
+};
+
+const highestAchievedRank = (rankAchievements || []).reduce(
+  (highest, item) =>
+    Math.max(
+      highest,
+      achievedRankPriority[String(item.achieved_rank || '').toLowerCase()] || 0
+    ),
+  0
+);
+
+const courseRankPriority = {
+  Silver: 2,
+  Gold: 3,
+  Diamond: 4,
+  Crown: 5
+};
 
 const isPlatinumOrHigher =
   (rankPriority[profile?.rank] || 0) >= rankPriority.Platinum;
@@ -1209,88 +1242,156 @@ async function openCoursePdf(courseKey) {
       <small>Open Course PDF →</small>
     </button>
 
-    {/* NEW 13 COURSES */}
+    
 
-    <button className="outline dark" onClick={() => openCoursePdf('manifesting_money')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA3796.jpg" alt="Manifesting Money" className="course-cover" />
-      <b>Manifesting Money Hypnosis Collection</b>
-      <small>Open Course PDF →</small>
-    </button>
+ 
 
-    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_wrong')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA9182.jpg" alt="ChatGPT Wrong" className="course-cover" />
-      <b>Most People Use ChatGPT Wrong</b>
-      <small>Open Course PDF →</small>
-    </button>
+    
+{/* SILVER COURSES */}
 
-    <button className="outline dark" onClick={() => openCoursePdf('google_adsense')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA2687.jpg" alt="Google AdSense" className="course-cover" />
-      <b>How to Earn Money with Google AdSense</b>
-      <small>Open Course PDF →</small>
-    </button>
+    <button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Silver}
+  onClick={() => openCoursePdf('manifesting_money')}
+>
+  <img
+    src="/course-covers/course-covers/IMG-20261212-WA3796.jpg"
+    alt="Manifesting Money"
+    className="course-cover"
+  />
+  <b>Manifesting Money Hypnosis Collection</b>
+  <small>
+    {highestAchievedRank < courseRankPriority.Silver
+      ? '🔒 Requires Silver rank'
+      : 'Open Course PDF →'}
+  </small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('whatsapp_mastery')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA6268.jpg" alt="WhatsApp Mastery" className="course-cover" />
-      <b>WhatsApp Mastery</b>
-      <small>Open Course PDF →</small>
-    </button>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Silver}
+  onClick={() => openCoursePdf('chatgpt_wrong')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA9182.jpg" alt="ChatGPT Wrong" className="course-cover" />
+  <b>Most People Use ChatGPT Wrong</b>
+  <small>{highestAchievedRank < courseRankPriority.Silver ? '🔒 Requires Silver rank' : 'Open Course PDF →'}</small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('instagram_business')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA1094.jpg" alt="Instagram Business" className="course-cover" />
-      <b>Expand Your Business with Instagram</b>
-      <small>Open Course PDF →</small>
-    </button>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Silver}
+  onClick={() => openCoursePdf('google_adsense')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA2687.jpg" alt="Google AdSense" className="course-cover" />
+  <b>How to Earn Money with Google AdSense</b>
+  <small>{highestAchievedRank < courseRankPriority.Silver ? '🔒 Requires Silver rank' : 'Open Course PDF →'}</small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_everyday')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA3304.jpg" alt="ChatGPT Everyday Life" className="course-cover" />
-      <b>ChatGPT for Everyday Life</b>
-      <small>Open Course PDF →</small>
-    </button>
+{/* GOLD COURSES */}
 
-    <button className="outline dark" onClick={() => openCoursePdf('dropshipping_india')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA5804.jpg" alt="Dropshipping" className="course-cover" />
-      <b>Dropshipping for Aspiring Indians</b>
-      <small>Open Course PDF →</small>
-    </button>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Gold}
+  onClick={() => openCoursePdf('whatsapp_mastery')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA6268.jpg" alt="WhatsApp Mastery" className="course-cover" />
+  <b>WhatsApp Mastery</b>
+  <small>{highestAchievedRank < courseRankPriority.Gold ? '🔒 Requires Gold rank' : 'Open Course PDF →'}</small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_explained')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA5794.jpg" alt="ChatGPT Explained" className="course-cover" />
-      <b>ChatGPT Explained</b>
-      <small>Open Course PDF →</small>
-    </button>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Gold}
+  onClick={() => openCoursePdf('instagram_business')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA1094.jpg" alt="Instagram Business" className="course-cover" />
+  <b>Expand Your Business with Instagram</b>
+  <small>{highestAchievedRank < courseRankPriority.Gold ? '🔒 Requires Gold rank' : 'Open Course PDF →'}</small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('chatgpt_prompts')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA6794.jpg" alt="100 ChatGPT Prompts" className="course-cover" />
-      <b>The Ultimate 100 ChatGPT Prompts</b>
-      <small>Open Course PDF →</small>
-    </button>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Gold}
+  onClick={() => openCoursePdf('chatgpt_everyday')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA3304.jpg" alt="ChatGPT Everyday Life" className="course-cover" />
+  <b>ChatGPT for Everyday Life</b>
+  <small>{highestAchievedRank < courseRankPriority.Gold ? '🔒 Requires Gold rank' : 'Open Course PDF →'}</small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('make_money_online')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA6523.jpg" alt="Make Money Online" className="course-cover" />
-      <b>Make Money Online in 7 Days</b>
-      <small>Open Course PDF →</small>
-    </button>
+{/* DIAMOND COURSES */}
 
-    <button className="outline dark" onClick={() => openCoursePdf('start_business')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA5563.jpg" alt="Start a Business" className="course-cover" />
-      <b>I Want to Start a Business but I Don't Know</b>
-      <small>Open Course PDF →</small>
-    </button>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Diamond}
+  onClick={() => openCoursePdf('dropshipping_india')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA5804.jpg" alt="Dropshipping" className="course-cover" />
+  <b>Dropshipping for Aspiring Indians</b>
+  <small>{highestAchievedRank < courseRankPriority.Diamond ? '🔒 Requires Diamond rank' : 'Open Course PDF →'}</small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('forex_trading')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA1088.jpg" alt="Forex Trading" className="course-cover" />
-      <b>The Entry and Exit Edge in Forex Trading</b>
-      <small>Open Course PDF →</small>
-    </button>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Diamond}
+  onClick={() => openCoursePdf('chatgpt_explained')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA5794.jpg" alt="ChatGPT Explained" className="course-cover" />
+  <b>ChatGPT Explained</b>
+  <small>{highestAchievedRank < courseRankPriority.Diamond ? '🔒 Requires Diamond rank' : 'Open Course PDF →'}</small>
+</button>
 
-    <button className="outline dark" onClick={() => openCoursePdf('day_trading')}>
-      <img src="/course-covers/course-covers/IMG-20261212-WA9027.jpg" alt="Day Trading Secrets" className="course-cover" />
-      <b>Day Trading Secrets</b>
-      <small>Open Course PDF →</small>
-    </button>
-  </div>
-</section>
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Diamond}
+  onClick={() => openCoursePdf('chatgpt_prompts')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA6794.jpg" alt="100 ChatGPT Prompts" className="course-cover" />
+  <b>The Ultimate 100 ChatGPT Prompts</b>
+  <small>{highestAchievedRank < courseRankPriority.Diamond ? '🔒 Requires Diamond rank' : 'Open Course PDF →'}</small>
+</button>
 
+{/* CROWN COURSES */}
+
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Crown}
+  onClick={() => openCoursePdf('make_money_online')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA6523.jpg" alt="Make Money Online" className="course-cover" />
+  <b>Make Money Online in 7 Days</b>
+  <small>{highestAchievedRank < courseRankPriority.Crown ? '🔒 Requires Crown rank' : 'Open Course PDF →'}</small>
+</button>
+
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Crown}
+  onClick={() => openCoursePdf('start_business')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA5563.jpg" alt="Start a Business" className="course-cover" />
+  <b>I Want to Start a Business but I Don't Know</b>
+  <small>{highestAchievedRank < courseRankPriority.Crown ? '🔒 Requires Crown rank' : 'Open Course PDF →'}</small>
+</button>
+
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Crown}
+  onClick={() => openCoursePdf('forex_trading')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA1088.jpg" alt="Forex Trading" className="course-cover" />
+  <b>The Entry and Exit Edge in Forex Trading</b>
+  <small>{highestAchievedRank < courseRankPriority.Crown ? '🔒 Requires Crown rank' : 'Open Course PDF →'}</small>
+</button>
+
+<button
+  className="outline dark"
+  disabled={highestAchievedRank < courseRankPriority.Crown}
+  onClick={() => openCoursePdf('day_trading')}
+>
+  <img src="/course-covers/course-covers/IMG-20261212-WA9027.jpg" alt="Day Trading Secrets" className="course-cover" />
+  <b>Day Trading Secrets</b>
+  <small>{highestAchievedRank < courseRankPriority.Crown ? '🔒 Requires Crown rank' : 'Open Course PDF →'}</small>
+</button>
 
 
       <footer>SUCCESS SKILL · Subscription Package</footer>
