@@ -578,63 +578,7 @@ if (!referral.trim()) {
   setBusy(false);
     } 
   }
-  async function sendPasswordReset(e) {
-  e.preventDefault();
-  setBusy(true);
-  setMessage('');
 
-  try {
-    if (!email.trim()) {
-      throw new Error('Please enter your registered email address.');
-    }
-
-    const { error } = await supabase.auth.resetPasswordForEmail(
-      email.trim(),
-      {
-        redirectTo: window.location.origin
-      }
-    );
-
-    if (error) throw error;
-
-    setMessage('If an account exists for this email, a password reset link has been sent. Please check your inbox.');
-  } catch (error) {
-    setMessage(error.message || 'Could not send password reset email.');
-  } finally {
-    setBusy(false);
-  }
-  }
-  async function updatePassword(e) {
-  e.preventDefault();
-  setBusy(true);
-  setMessage('');
-
-  try {
-    if (newPassword.length < 8) {
-      throw new Error('Password must contain at least 8 characters.');
-    }
-
-    const { error } = await supabase.auth.updateUser({
-      password: newPassword
-    });
-
-    if (error) throw error;
-
-    await supabase.auth.signOut();
-
-    setNewPassword('');
-    setPassword('');
-    setResetMode(false);
-    setMode('login');
-    setMessage('Password updated successfully. Please log in with your new password.');
-
-  } catch (error) {
-    setMessage(error.message || 'Could not update password.');
-  } finally {
-    setBusy(false);
-  }
-  }
-  
   async function loadRazorpay(){
     if(window.Razorpay) return true;
     return await new Promise(resolve=>{
