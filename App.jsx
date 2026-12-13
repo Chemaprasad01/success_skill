@@ -1200,7 +1200,7 @@ async function openCoursePdf(courseKey) {
           Subscription <em>Package</em>
         </h1>
         <p>
-          Your five learning courses. Open a course to access its PDF.
+          Your 18 learning courses. Unlock more courses as you achieve higher ranks. 
         </p>
       </section>
 
@@ -1393,8 +1393,10 @@ async function openCoursePdf(courseKey) {
   <small>{highestAchievedRank < courseRankPriority.Crown ? '🔒 Requires Crown rank' : 'Open Course PDF →'}</small>
 </button>
 
+</div>
+</section>
 
-      <footer>SUCCESS SKILL · Subscription Package</footer>
+<footer>SUCCESS SKILL · Subscription Package</footer> 
     </main>
   );
 }
