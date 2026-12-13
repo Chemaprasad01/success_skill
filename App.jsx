@@ -1154,6 +1154,9 @@ async function openCoursePdf(courseKey) {
   <h2>Included Courses</h2>
 
   <div className="course-grid">
+    <h3 style={{ gridColumn: '1 / -1' }}>
+  PLATINUM PACKAGE
+</h3>
     {/* EXISTING 5 COURSES */}
 
     <button className="outline dark" onClick={() => openCoursePdf('ai_learning')}>
@@ -1191,7 +1194,10 @@ async function openCoursePdf(courseKey) {
  
 
     
-{/* SILVER COURSES */}
+<h3 style={{ gridColumn: '1 / -1' }}>
+  SILVER PACKAGE
+</h3>
+    {/* SILVER COURSES */}
 
     <button
   className="outline dark"
@@ -1231,6 +1237,9 @@ async function openCoursePdf(courseKey) {
   <small>{highestAchievedRank < courseRankPriority.Silver ? '🔒 Requires Silver rank' : 'Open Course PDF →'}</small>
 </button>
 
+    <h3 style={{ gridColumn: '1 / -1' }}>
+  GOLD PACKAGE
+</h3>
 {/* GOLD COURSES */}
 
 <button
@@ -1263,6 +1272,9 @@ async function openCoursePdf(courseKey) {
   <small>{highestAchievedRank < courseRankPriority.Gold ? '🔒 Requires Gold rank' : 'Open Course PDF →'}</small>
 </button>
 
+    <h3 style={{ gridColumn: '1 / -1' }}>
+  DIAMOND PACKAGE
+</h3>
 {/* DIAMOND COURSES */}
 
 <button
@@ -1295,6 +1307,9 @@ async function openCoursePdf(courseKey) {
   <small>{highestAchievedRank < courseRankPriority.Diamond ? '🔒 Requires Diamond rank' : 'Open Course PDF →'}</small>
 </button>
 
+    <h3 style={{ gridColumn: '1 / -1' }}>
+  CROWN PACKAGE
+</h3>
 {/* CROWN COURSES */}
 
 <button
