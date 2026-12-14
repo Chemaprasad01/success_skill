@@ -603,7 +603,7 @@ if (!referral.trim()) {
       if(error) throw error;
       if(!orderData?.order_id || !orderData?.key_id || !orderData?.local_order_id) throw new Error(orderData?.error || 'Could not create payment order.');
       const checkout=new window.Razorpay({
-        key:orderData.key_id, amount:orderData.amount, currency:'INR', name:'SUCCESS SKILL',
+        key:orderData.key_id, amount:orderData.amount, currency:'INR', name:'DREAMERS SUCCESS SKILL',
         description:'SUCCESS SKILL eBook', order_id:orderData.order_id,
         prefill:{name:profile?.full_name||'',email:session.user.email||''},
         theme:{color:'#182b45'},
@@ -1120,15 +1120,13 @@ async function openCoursePdf(courseKey) {
   }
 }
 
-  if(!configured) return <main className="shell"><header><div className="brand">SUCCESS <b>SKILL</b></div><span className="tag">SETUP REQUIRED</span></header><section className="hero"><p className="eyebrow">DIGITAL LEARNING PLATFORM</p><h1>Build skills.<br/><em>Grow with purpose.</em></h1><p>Connect your Supabase project to activate customer accounts, orders and the admin dashboard.</p></section><section className="panel"><h2>Connect Supabase</h2><ol><li>Create a Supabase project.</li><li>Copy <b>.env.example</b> to <b>.env</b>.</li><li>Add your Project URL and anon key.</li><li>Run the SQL setup in <b>supabase/schema.sql</b>.</li></ol><p className="muted">Never put your Supabase service-role key in this frontend.</p></section><footer>SUCCESS SKILL · Starter website</footer></main>;
+  if(!configured) return <main className="shell"><header><div className="brand">DREAMERS <b>SUCCESS SKILL</b></div><span className="tag">SETUP REQUIRED</span></header><section className="hero"><p className="eyebrow">DIGITAL LEARNING PLATFORM</p><h1>Build skills.<br/><em>Grow with purpose.</em></h1><p>Connect your Supabase project to activate customer accounts, orders and the admin dashboard.</p></section><section className="panel"><h2>Connect Supabase</h2><ol><li>Create a Supabase project.</li><li>Copy <b>.env.example</b> to <b>.env</b>.</li><li>Add your Project URL and anon key.</li><li>Run the SQL setup in <b>supabase/schema.sql</b>.</li></ol><p className="muted">Never put your Supabase service-role key in this frontend.</p></section><footer>DREAMERS SUCCESS SKILL · Starter website</footer></main>;
 
   if (showSubscriptionPackage && membershipActive) { 
   return (
     <main className="shell">
       <header>
-        <div className="brand">
-          SUCCESS <b>SKILL</b>
-        </div>
+        <div className="brand">DREAMERS <b>SUCCESS SKILL</b></div>
 
         <button
           className="outline dark"
@@ -1355,14 +1353,14 @@ async function openCoursePdf(courseKey) {
 </div>
 </section>
 
-<footer>SUCCESS SKILL · Subscription Package</footer> 
+<footer>DREAMERS SUCCESS SKILL · Subscription Package</footer> 
     </main>
   );
 }
 
   return <main className="shell">
     <header>
-  <div className="brand">SUCCESS <b>SKILL</b></div>
+  <div className="brand">DREAMERS <b>SUCCESS SKILL</b></div>
   {session ? (
     <button className="primary" onClick={signOut}>Sign out</button>
   ) : (
@@ -1480,7 +1478,7 @@ async function openCoursePdf(courseKey) {
             </button>
           </div>
 
-          <h2>{mode === 'login' ? 'Welcome back' : 'Join SUCCESS SKILL'}</h2>
+          <h2>{mode === 'login' ? 'Welcome back' : 'Join DREAMERS SUCCESS SKILL'}</h2>
 
           <form onSubmit={authSubmit}>
             {mode === 'signup' && (
@@ -1607,7 +1605,7 @@ async function openCoursePdf(courseKey) {
       <h2>Hello, {profile?.full_name || session.user.email}</h2>
 
       <p className="muted">
-  Welcome to your SUCCESS SKILL dashboard.
+  Welcome to your DREAMERS SUCCESS SKILL dashboard.
 </p>
 
 {membershipActive ? (
@@ -1812,7 +1810,7 @@ async function openCoursePdf(courseKey) {
   </div>
 
   <p className="muted">
-    Learn, apply and grow with the SUCCESS SKILL digital learning program.
+    Learn, apply and grow with the DREAMERS SUCCESS SKILL digital learning program.
   </p>
 
   <div className="actions">
@@ -2622,7 +2620,7 @@ async function openCoursePdf(courseKey) {
 </section>
 </>}
     </>}
-    <section className="legal"><b>Important:</b> SUCCESS SKILL must sell a genuine eBook at a fair, disclosed price. Referral rewards, if offered, must be tied to verified retail sales and a compensation plan reviewed for compliance with Indian law. No payment is made merely for recruitment, joining, or upgrading a rank.</section>
-    <footer>© {new Date().getFullYear()} SUCCESS SKILL · Built for learning and genuine product sales</footer>
+    <section className="legal"><b>Important:</b> DREAMERS SUCCESS SKILL must sell a genuine eBook at a fair, disclosed price. Referral rewards, if offered, must be tied to verified retail sales and a compensation plan reviewed for compliance with Indian law. No payment is made merely for recruitment, joining, or upgrading a rank.</section>
+    <footer>© {new Date().getFullYear()} DREAMERS SUCCESS SKILL · Built for learning and genuine product sales</footer>
   </main>;
 }
