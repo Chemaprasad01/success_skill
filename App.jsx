@@ -2621,6 +2621,7 @@ async function openCoursePdf(courseKey) {
 </>}
     </>}
     <section className="legal"><b>Important:</b> DREAMERS SUCCESS SKILL must sell a genuine eBook at a fair, disclosed price. Referral rewards, if offered, must be tied to verified retail sales and a compensation plan reviewed for compliance with Indian law. No payment is made merely for recruitment, joining, or upgrading a rank.</section>
+  <div>Owned and operated by CHEMA PRASAD NAIK</div>
     <footer>© {new Date().getFullYear()} DREAMERS SUCCESS SKILL · Built for learning and genuine product sales</footer>
   </main>;
 }
