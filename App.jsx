@@ -24,6 +24,7 @@ const [newPassword, setNewPassword] = useState('');
   const [referral,setReferral] = useState(new URLSearchParams(location.search).get('ref') || '');
   const [mode,setMode] = useState('login');
   const [message,setMessage] = useState('');
+  const [signupSuccess, setSignupSuccess] = useState(false);
   const [busy,setBusy] = useState(false);
   const [walletTransactions, setWalletTransactions] = useState([]);
   const [rankUpgrades, setRankUpgrades] = useState([]);
@@ -561,7 +562,9 @@ if (!referral.trim()) {
 }
         const {error} = await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,referral_code:referral.trim()||null}}});
         if(error) throw error;
-        setMessage('Account created. Check your email if confirmation is enabled, then sign in.');
+        setMessage('');
+setMode('login');
+setSignupSuccess(true);
       }else{
         const {error} = await supabase.auth.signInWithPassword({email,password});
         if(error) throw error;
@@ -1404,6 +1407,60 @@ async function openCoursePdf(courseKey) {
 )}
     <section className="hero"><p className="eyebrow">LEARN · APPLY · PROGRESS</p><h1>Your next chapter<br/><em>starts here.</em></h1><p>One digital eBook. A clear path to learning and measurable sales performance.</p></section>
     {message && <div className="notice" role="status">{message}</div>}
+    {signupSuccess && (
+  <div style={{
+    position: 'fixed',
+    inset: 0,
+    background: 'rgba(0,0,0,0.85)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 99999,
+    padding: '20px'
+  }}>
+    <div style={{
+      background: '#171717',
+      border: '2px solid #d4af37',
+      borderRadius: '18px',
+      padding: '30px 22px',
+      textAlign: 'center',
+      width: '100%',
+      maxWidth: '420px',
+      color: '#ffffff'
+    }}>
+      <div style={{fontSize: '58px', color: '#22c55e'}}>✓</div>
+      <h2 style={{color: '#d4af37', margin: '10px 0'}}>
+        ACCOUNT CREATED SUCCESSFULLY!
+      </h2>
+      <p style={{lineHeight: '1.6'}}>
+        Your account has been created. Please check your email and confirm
+        your email address if confirmation is required.
+      </p>
+      <button
+        type="button"
+        onClick={() => {
+          setSignupSuccess(false);
+          setMessage('');
+          setMode('login');
+        }}
+        style={{
+          width: '100%',
+          padding: '14px',
+          marginTop: '15px',
+          background: '#d4af37',
+          color: '#111111',
+          border: 'none',
+          borderRadius: '10px',
+          fontWeight: 'bold',
+          fontSize: '16px',
+          cursor: 'pointer'
+        }}
+      >
+        Continue to Login
+      </button>
+    </div>
+  </div>
+)}
     {(!session || recoveryReady) ? <section className="auth panel"> 
       {recoveryReady ? (
         <div>
